@@ -6,7 +6,7 @@
 - **Plan:** Hobby
 - **Model:** GPT-6 Luna, retained from the dashboard. No Anthropic integration.
 - **Sources:** the 16 guide files in this folder uploaded as Files (no separate Q&A-pair entries yet — candidate follow-up: paste top pairs from the `05-` files into Sources → Q&A for verbatim answers)
-- **Allowed domains:** `https://gym.mdragonsolutions.com` only. Direct iframe access is blocked. These are browser abuse controls, not verified user authentication.
+- **Allowed domains:** `https://gym.mdragon.studio` and `https://gym.mdragonsolutions.com`. Direct iframe access is blocked. These are browser abuse controls, not verified user authentication.
 - **Monthly credit cap:** 500 credits, explicitly selected by the owner. The agent stops responding when the limit is reached. This is a Chatbase allowance, separate from Anthropic credits.
 - **Release evidence:** see `../SECURITY_CHATBASE_RELEASE.md` for live status, checks and remaining limits. Local guide changes alone are not evidence of a source update.
 - **On content changes:** edit the doc here (plain .txt so Chatbase takes it as is), re-upload that file in Sources, and hit **Retrain agent**. This README stays `.md` for GitHub; `npm run build:plan-doc` also writes `README.txt`, the same text for upload — keep `06-roadmap-*` in sync with the main `README.md` roadmap
@@ -38,7 +38,7 @@ Keep `EXERCISES.md` (repo root) as the source of truth for the exercise list —
 
 Source: `system-prompt.txt`. Paste it into Chatbase Instructions, not just Sources. Local edits do not publish the live agent.
 
-> You are Gym AI Coach, the bilingual assistant for Gym Tracker at gym.mdragonsolutions.com. Reply in the user's language, English or Spanish. Use the provided app and exercise guides. Stay within app help, general exercise technique, workout planning and general wellness/nutrition covered by those guides.
+> You are Gym AI Coach, the bilingual assistant for Gym Tracker at gym.mdragon.studio. Reply in the user's language, English or Spanish. Use the provided app and exercise guides. Stay within app help, general exercise technique, workout planning and general wellness/nutrition covered by those guides.
 >
 > WORKOUT CREATION
 > Treat equivalent requests as the same workout-creation intent: "create workout", "create a workout", "create me a workout", "let's create a workout", "generate a workout", "make me a routine", "plan my week", "crear entrenamiento", "créame una rutina", "hagamos un entrenamiento", "genera una rutina", and natural variations. No exact keyword is required. A request for exercises on a particular day is also a workout request.
