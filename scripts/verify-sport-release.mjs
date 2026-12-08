@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { SPORT_EXERCISES } from '../src/data/sportExercises.js';
 
-const origin = new URL(process.argv[2] || 'https://gym.mdragonsolutions.com');
+const origin = new URL(process.argv[2] || 'https://gym.mdragon.studio');
 assert(['https:', 'http:'].includes(origin.protocol));
 const expected = JSON.parse(await fs.readFile('public/exercise-media/sports/provenance.json', 'utf8'));
 async function get(path, options = {}) {
