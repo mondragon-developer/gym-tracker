@@ -9,9 +9,7 @@ import useModal from './hooks/useModal.js';
 import ProgressBar from './components/ProgressBar';
 import DayAccordion from './components/DayAccordion';
 import AddExerciseModal from './components/AddExerciseModal';
-// Lazy: pulls in emailjs (~80 kB) only when the user actually opens the modal.
 const FocusWorkoutModal = React.lazy(() => import('./components/FocusWorkoutModal.jsx'));
-const FeedbackModal = React.lazy(() => import('./components/FeedbackModal'));
 // Lazy: admin-only surface, kept out of the bundle regular users download.
 const AdminDashboard = React.lazy(() => import('./components/AdminDashboard'));
 // Lazy: only loads when the user opens the weekly summary.
@@ -138,7 +136,6 @@ function AppContent() {
     const restoreModal = useModal();
     const deleteAccountModal = useModal();
     const addExerciseModal = useModal();
-    const feedbackModal = useModal();
     const summaryModal = useModal();
     
     // UI state
@@ -701,72 +698,6 @@ function AppContent() {
                             🔄 {t("Restart This Week", language)}
                         </Button>
                         )}
-                        
-                        {/* Feedback Button */}
-                        <button
-                            onClick={feedbackModal.open}
-                            style={{
-                                width: '100%',
-                                maxWidth: '320px',
-                                padding: '14px 28px',
-                                background: 'var(--action)',
-                                border: '1px solid var(--action-border)',
-                                borderRadius: '12px',
-                                color: 'var(--on-action)',
-                                fontSize: '16px',
-                                fontWeight: '600',
-                                cursor: 'pointer',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '10px',
-                                transition: 'all 0.3s ease',
-                                boxShadow: '0 4px 14px var(--shadow)',
-                                position: 'relative',
-                                overflow: 'hidden'
-                            }}
-                            onMouseOver={(e) => {
-                                e.currentTarget.style.transform = 'translateY(-2px)';
-                                e.currentTarget.style.boxShadow = '0 8px 20px var(--shadow)';
-                                e.currentTarget.style.background = 'var(--action-hover)';
-                            }}
-                            onMouseOut={(e) => {
-                                e.currentTarget.style.transform = 'translateY(0)';
-                                e.currentTarget.style.boxShadow = '0 4px 14px var(--shadow)';
-                                e.currentTarget.style.background = 'var(--action)';
-                            }}
-                        >
-                            <svg 
-                                width="20" 
-                                height="20" 
-                                viewBox="0 0 24 24" 
-                                fill="none" 
-                                style={{ marginBottom: '1px' }}
-                            >
-                                <path 
-                                    d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" 
-                                    stroke="currentColor" 
-                                    strokeWidth="2" 
-                                    strokeLinecap="round" 
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                            <span>{t("Share Your Feedback", language)}</span>
-                            <span style={{
-                                position: 'absolute',
-                                top: '8px',
-                                right: '12px',
-                                background: 'var(--brand-soft)',
-                                color: 'var(--brand)',
-                                fontSize: '10px',
-                                padding: '2px 8px',
-                                borderRadius: '10px',
-                                fontWeight: '700',
-                                letterSpacing: '0.5px'
-                            }}>
-                                BETA
-                            </span>
-                        </button>
                     </div>
                     )}
 
@@ -918,17 +849,6 @@ function AppContent() {
                 muscleGroup={addExerciseModal.data && workoutPlan ? workoutPlan[addExerciseModal.data].name.split(' & ')[0] : ''}
                 language={language}
             />
-
-            {/* Feedback Modal — code-split, mounted only while open */}
-            {feedbackModal.isOpen && (
-                <Suspense fallback={lazyFallback}>
-                    <FeedbackModal
-                        isOpen={feedbackModal.isOpen}
-                        onClose={feedbackModal.close}
-                        language={language}
-                    />
-                </Suspense>
-            )}
 
             {/* Weekly Summary Modal — code-split, mounted only while open */}
             {summaryModal.isOpen && (
