@@ -22,7 +22,7 @@ supabase functions deploy send-invite
 supabase secrets set \
   BREVO_API_KEY=xkeysib-... \
   SENDER_EMAIL=the-verified-brevo-sender@example.com \
-  APP_URL=https://gym.mdragonsolutions.com
+  APP_URL=https://gym.mdragon.studio
 ```
 
 - `BREVO_API_KEY` is an **API v3 key** from Brevo → SMTP & API → **API Keys**

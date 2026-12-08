@@ -14,7 +14,7 @@ import { LEGAL_VERSION } from './version.js';
 export const OPERATOR = {
     name: 'Jose Mondragon',
     email: 'legal@mdragonsolutions.com',
-    site: 'gym.mdragonsolutions.com',
+    site: 'gym.mdragon.studio',
     state: 'Florida'
 };
 
